@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Khalifa Bilqis - PKL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8d5b7 50%, #d4c4a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #D2691E 100%);
+            color: white;
+            padding: 40px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profile-section {
+            flex: 0 0 150px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        .info-section {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .title {
+            font-size: 1.2em;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .info-item i {
+            width: 16px;
+            color: #DEB887;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #8B4513;
+            font-size: 1.4em;
+            font-weight: 500;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #D2691E;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #D2691E, #DEB887);
+        }
+
+        .about-text {
+            background: linear-gradient(135deg, #fdf8f0 0%, #f8f1e4 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #A0522D;
+            line-height: 1.7;
+            color: #5D4037;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.08);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0e6d2 0%, #e8d9c2 100%);
+            border-radius: 12px;
+            border: 2px solid #DEB887;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: #D2691E;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #D2691E, #DEB887);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-info h4 {
+            color: #8B4513;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p {
+            color: #5D4037;
+            margin: 0;
+        }
+
+        .education-item, .skill-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f8f1e4 100%);
+            border-radius: 15px;
+            border-left: 5px solid #A0522D;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.08);
+        }
+
+        .education-item:hover, .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 69, 19, 0.15);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #D2691E, #DEB887);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5em;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .school-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #5D4037;
+            margin-bottom: 5px;
+        }
+
+        .period {
+            color: #8B4513;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-item {
+            background: linear-gradient(135deg, #f0e6d2 0%, #e8d9c2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #DEB887;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            border-color: #D2691E;
+            transform: translateY(-3px);
+        }
+
+        .project-title {
+            font-size: 1.25em;
+            color: #8B4513;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            color: #5D4037;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .cv-container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .name {
+                font-size: 1.8em;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .personal-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .skills-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .cv-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <div class="header-content">
+                <div class="profile-section">
+                    <!-- GANTI DENGAN FOTO ANDA -->
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" 
+                         alt="Khalifa Bilqis" class="profile-img">
+                </div>
+                <div class="info-section">
+                    <h1 class="name">Khalifa Bilqis</h1>
+                    <div class="title">Calon Praktisi Kerja Lapangan (PKL)</div>
+                    <div class="personal-info">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sukabumi, 19 April 2009</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-venus"></i>
+                            <span>Perempuan</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-pray"></i>
+                            <span>Islam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- ABOUT ME -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Tentang Saya</h2>
+                <div class="about-text">
+                    Siswa jurusan <strong>Rekayasa Perangkat Lunak (RPL)</strong> yang 
+                    passionate dalam pengembangan web dan pemrograman. Memiliki pengalaman membangun aplikasi 
+                    web full-stack dan game. Siap berkontribusi dalam tim PKL dengan kemampuan 
+                    HTML, CSS, PHP, MySQL, dan Linux yang solid.
+                </div>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-address-book"></i> Kontak</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Email</h4>
+                            <p>khalifabilqis19@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Telepon</h4>
+                            <p>089208029747</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PENDIDIKAN -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+                <div class="education-item">
+                    <div class="icon">🎓</div>
+                    <div class="info">
+                        <div class="school-name">SMKN 1 Sanden - Rekayasa Perangkat Lunak (RPL)</div>
+                        <div class="period">2024 - 2027</div>
+                        <div style="color: #8B4513; font-weight: 500;"></div>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="icon">📚</div>
+                    <div class="info">
+                        <div class="school-name">SMPN 2 Sanden</div>
+                        <div class="period">2021 - 2024</div>
+                        <div style="color: #8B4513; font-weight: 500;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Keterampilan Teknis</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="icon">💻</div>
+                        <div class="info">
+                            <div class="school-name">Web Development</div>
+                            <div style="color: #5D4037; font-size: 0.95em;">HTML5 • CSS3 • PHP • MySQL • JavaScript</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon">🐧</div>
+                        <div class="info">
+                            <div class="school-name">Linux</div>
+                            <div style="color: #5D4037; font-size: 0.95em;">Ubuntu • CentOS • Bash Scripting</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon">🗄️</div>
+                        <div class="info">
+                            <div class="school-name">Database</div>
+                            <div style="color: #5D4037; font-size: 0.95em;">MySQL • SQL Queries • Database Design</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYEK -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> Proyek Pengalaman</h2>
+                <div class="project-item">
+                    <div class="project-title">🌐 Website Sistem Pembelian (E-Commerce)</div>
+                    <div class="project-desc">
+                        Full-stack web app dengan PHP & MySQL. Fitur: manajemen produk, cart, checkout, 
+                        user login, admin dashboard. <strong>Tech: PHP, MySQL, HTML, CSS, Bootstrap</strong>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-title">🎮 Game 3D dari Scratch</div>
+                    <div class="project-desc">
+                        Game platformer dengan HTML5 Canvas. Fitur: physics, collision, leaderboard MySQL. 
+                        <strong>Tech: JavaScript, HTML5 Canvas, MySQL</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
